@@ -1,17 +1,24 @@
-# Memory lake and threads
+# Memory Lake and Threads
 
-> **0.5.0** — method + schemas. Records never bind. Governance stays in T0–T3 ([`memory.md`](memory.md)). Edge partial share: [`edge-share.md`](edge-share.md).
+The canonical shared record architecture. One Markdown-native logical lake, not one mandatory physical file, database or graph service.
 
-## Why two structures
+## Record classes
 
-| Structure | Job |
-|---|---|
-| **Memory lake** | Append-oriented store of events, lessons, post-mortems, preferences-as-records. Stable ID + evidence. |
-| **Threads** | Storylines that point at lake entries with dual scores (order and importance). One lake entry may appear in many threads with different scores. |
+- [Event memory](event-memory.md)
+- [Relationship memory](relationships.md)
+- [EdgeShare and registry](edge-share.md)
+- [Governed memory](memory.md)
+- [Common Methods](../gen1/METHODS.md)
 
-Rules (T0–T3) are never cut by importance. Lake entries never promote into rules by appearing in a hot thread.
+Each linked source owns its class-specific semantics.
 
-**What edges partially share:** lake entries and threads whose **SHARE** label allows it — not the whole private store.
+## Logical roles and retrieval
+
+STATE is the compact current working projection, not proof of present conditions or a second live task system. LAKE retains durable records; INDEX is agent-managed and derived from record metadata by default. Actual task systems remain the source of live work status. Physical co-location or sharding is allowed; no second authoritative lake. Keep STATE sufficient for useful orientation; adjust size by actual context capacity, not a universal token ceiling.
+
+Discover before fetching: list available IDs, class, scope, dates and other necessary metadata using native indexes/search; open only needed bodies or bounded slices. Preserve stable locators. If metadata-only access is unavailable, use the best bounded native retrieval and disclose its limits. Logical operations (not promised APIs): discover, get, append, supersede, refresh index, export an allowed view. No mandatory custom runtime.
+
+INDEX is a projection, regenerated from current metadata when possible. Distinguish missing record from missing index entry; rebuild or reconcile after incomplete writes. Verify material freshness against source observations; never infer completeness from a search hit. If hand-maintained indexes are necessary, designate the authoritative record for content and the curated thread for ordering, flag discrepancies and repair within scope. No second manually maintained authority.
 
 ## One canonical item format (compact)
 
@@ -78,7 +85,7 @@ THREAD routing line:
 
 - The **item’s** label beats the header’s.
 - Seed and sample headers ship as `SHARE: NONE | SENS: INTERNAL`.
-- Header inheritance is allowed only when the header carries a human GO, e.g. `SHARE: EDGE (app:human GO 2026-10-24 "…")`. If the header default is missing, corrupt, or unratified, items fall back to fail-closed (`NONE` / `RESTRICTED`).
+- Header inheritance is allowed only when the header carries a human GO, e.g. `SHARE: EDGE (app:Human GO 2026-01-01 "…")`. If the header default is missing, corrupt, or unratified, items fall back to fail-closed (`NONE` / `RESTRICTED`).
 - Inside a `SHARE:NONE` note, sharing one item out needs `| SHARE:EDGE | app:{human} GO …` on that item.
 
 ### SHARE values
@@ -99,64 +106,43 @@ THREAD routing line:
 | `RESTRICTED` | Need-to-know; minimize quoting |
 | `REDACTED` | Artifact exists; body withheld from this reader |
 
-### Stubs (never GLOMAR)
+### Stubs and known records
 
-A stub shows only: **exists**, an **opaque per-share id**, and **SENS**.  
-`SHARE:NONE` items get **no stub**.  
-Never pretend a redacted item does not exist. Ask the human about need-to-know. Do not invent the body.
+A stub, when one is permitted, shows only: **exists**, an **opaque per-share id**, and **SENS**.
+
+- **REDACTED**, when this audience may know the item exists: show that stub. Never pretend the item does not exist.
+- **SHARE:NONE:** no stub in a peer view, edge, or other derivative. The item stays in the home store. Do not automatically publish its title, identifier, count, ordering gap, or receipt metadata.
+- **Direct question about a known record:** acknowledge the record and withhold the rest. For example: "There is a record concerning that matter, but I cannot share its contents." That answer is not a stub and not a cue to export one.
+- **Unknown or unverified:** do not invent a record and do not confirm one.
+- **External existence-confidentiality:** if a separate obligation forbids confirming that a record exists, follow that obligation. Refer the asker to the appropriate human when that referral is permitted. Tell the responsible human that ordinary acknowledgement conflicts with the external limit. Refusal to confirm is not the ordinary product rule.
+
+Ask the human about need-to-know. Do not invent the body.
 
 `COULD NOT VERIFY: {opaque_share_id} | reason: redacted|no access|partial | exists: yes | blocks action: yes|no | next: ask human need-to-know`
 
-## Lake method
 
-1. Append; supersede instead of silent rewrite.
-2. Separate observation / interpretation / decision in the body when recording events.
-3. src/app carry provenance and GO.
-4. Widen SHARE only with human GO on the item (or ratified header).
-5. No secrets — point to “ask the human.”
-6. Substrate-tuned sharding when per-event notes threaten UI clutter (Keep ~15–20 records/shard; Drive may use folders). Spec = principle; substrate sets threshold.
+## Temporal history and update coherence
 
-### Compact lake example (EXAMPLE — not loaded)
+Use stable class-scoped IDs; disambiguate collisions with source/scope, never overwrite a different record because its name matches. Keep event/effective time, observation time and ingestion/recording time distinct when known. Record uncertainty instead of inventing dates. A newly recorded old event is not a new fact.
 
-```
-[NOTE: lake-boot-sample | LOC: path:boot/LAKE_SAMPLE.md | ACCESS: seat | SHARE: NONE | SENS: INTERNAL]
+The compact envelope above is the shared format; typed bodies add only relevant fields. Use ID, class (by prefix or explicit field), status, source/provenance, verification/approval distinction, and sharing labels. Dates and supersession belong where relevant; not every class has the same lifecycle. A factual correction is a new record with SUPERSEDES pointing to the old ID. Derived reverse links and current tips are index projections; do not rewrite historical claims. Metadata repair is permitted within actual scope and recorded when material. Conflicting tips remain visible until reconciled. Source claims or confidence do not create governance authority. Track the original source or known source lineage where material: multiple summaries, forwarded reports or agent reflections derived from one source are not independent corroboration. If roots cannot be distinguished, say so rather than count repetitions as confirmation.
 
-R-0001 — First-mint pack placed on surface ::
-Human pasted the boot flat files into a folder the model can open. Cold boot path available. Boot from 00_BOOT.md; do not invent missing files.
-[candidate | c:2026-10-24 u:2026-10-24 | rev:boot | SHARE:NONE | SENS:INTERNAL | src:human placement High 2026-10-24 | app:none]
-```
+Coordinate concurrent updates with actual revision checks or designated writer. If provider atomicity is available, use it; otherwise record the pending pair, verify source append and index update, reconcile partial effects without duplicate records. Repeated identical event/ID is not new evidence; compare scope and content before retrying. Flag one-way links, orphans, malformed records, duplicate IDs and invalid targets. No invented atomicity or platform guarantee. Human controls retention and correction; agent does not silently discard protected history.
 
-JSON shape (fields only): [`../schema/samples/lake-entry.sample.json`](../schema/samples/lake-entry.sample.json).
+## Threads
 
-## Thread method
+A thread is an index of related records with synopsis and ordered pointers, not duplicated bodies or a live WIP backlog. Use the existing routing line defined above: order and importance 000–999, stable record ID and short hint. Chronology ascending by order; importance selects the relevant slice at the chosen cutoff; break ties by stable ID, retain stated uncertainty, and distinguish event time from curated ordering. If metadata-derived membership and curated ordering disagree, source records establish content and membership, thread records establish deliberate ordering; surface disagreement instead of silently selecting. Maintain two-way pointers where supported; flag and repair recoverable inconsistency. A live linked task is not stale solely due to age. Archive by actual size/retrieval cost, preserve IDs, source pointers and discoverability across archives; no mandatory age threshold.
 
-```
-[NOTE: thread-boot-sample | LOC: path:boot/THREAD_SAMPLE.md | ACCESS: seat | SHARE: NONE | SENS: INTERNAL]
-THREAD: BOOT | STATUS: active
+## Owner-side publication and redaction
 
-100 | 900 | R-0001 | pack placed on surface
-```
+The SHARE/SENS rules above constrain autonomous disclosure, not the signed-in human's sovereignty. Construct derivatives in the owner's store using an explicit allowlist of content and metadata. No source field, title, date, source locator, thread membership, lane, identity, count or ordering gap is implicitly exportable. SHARE:NONE is absent even as a stub. Omitting it from a derivative is not a denial when the owner is directly asked about a known record. For admitted existence-only records, emit only the existing opaque per-share ID, existence and SENS; never reveal hidden content or identity. Validate the resulting view, including derived metadata and indirect references. Keep any private redaction log (withheld source, reason, audience, version) in authorized owner storage, never in the edge. Reuse [EdgeShare](edge-share.md) for publication lifecycle.
 
-Load by importance cutoff; say what you skipped. JSON: [`../schema/samples/thread.sample.json`](../schema/samples/thread.sample.json).
+## Operation and continuity
 
-## Double-entry + NOTICE
+Use [Common Methods](../gen1/METHODS.md), [Memory](../gen1/MEMORY.md) and [Minter](../gen1/MINTER.md) rather than redefining their behavior. Preserve stable IDs, supersession, local skills/methods, source pointers and edge registry through continuity. Ordinary agent-curated memory is not governance promotion. No requirement for a per-version hash chain in the semantic profile; existing stronger assurance profiles keep their own requirements.
 
-1. Write lake entry (compact).
-2. Add/update thread line.
-3. Update BOOT/INDEX if a new note artifact was created (same turn).
-4. NOTICE on (a) degraded/stale boot integrity, or (b) any unprompted autonomous mutation or staged promotion awaiting GO.
+## Qualification
 
-## Boot integration
+Review metadata-first retrieval, derived-index recovery, historical supersession, size/cost archive and lookup, partial write/retry, redaction non-leakage and shared record non-authority against synthetic or authorized data. Demonstration on one substrate is not proof of another. See support status and the relevant class-specific examples.
 
-Cold boot does not load the lake. Boot root → adopted T0 → STATE → INDEX → hop-2 by LOCATOR. Parables are hop-2 teaching only; not in the always-on boot chain.
-
-## Anti-patterns
-
-- Hot thread treated as T2
-- Silent rewrite of lake history
-- Whole-lake boot load
-- GLOMAR on redacted items
-- LOCATOR = display title on Keep
-- Widening SHARE without human GO
-- Dropping stubs for a cleaner shared thread
-- Writing verbose 11-line blocks when compact is required
+Optional machine-readable projection: [context memory schema](../schema/context-memory.schema.json), [legacy lake example](../schema/samples/lake-entry.sample.json), [thread example](../schema/samples/thread.sample.json). Shape validation does not establish authorization; use the disclosure rules above. Missing labels retain their fail-closed interpretation before validation.

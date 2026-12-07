@@ -1,161 +1,67 @@
-# CATBus
+# CATBus — Cross-Agent Transfer Bus
 
-**AI agents wake up with amnesia, and the people who hand work to each other aren't much better.**
-**CATBus is an open protocol for recovering and transferring working state, so when a session ends, a model runs out of tokens, or a role changes hands, the next owner picks up instead of starting over.**
-Messages carry the handoffs; a repository holds the memory. [Why CATBus exists](docs/why.md)
+**CATBus gives you and your AI agent a memory you can read, correct, and rely on.**
 
-```
- /\\  /\\     [CATBUS]
-/  --  \\    Cross-Agent Transfer Bus
-(  o  o  )   Self-mail JSON on one mailbox
- \\  ==  /
-```
+Most AI tools say they remember you. But that memory is written by the system, often hidden from you, and rarely yours to fix. CATBus keeps the record in the open, where you can read it and edit it. It's your record.
 
-<p align="center">
-  <img src="assets/logo-mark.svg" alt="CATBus mark" width="160" />
-</p>
+CATBus starts from a human and their agent as a team. The further question is what an organization of such human-agent teams can do. The agent carries the context. You bring judgment and decisions, and nobody has to be the bus.
 
-**CATBus (Cross-Agent Transfer Bus)** is a free, open-source protocol for serverless, asynchronous tasking and telemetry among agents over ordinary email — plus a governed plain-text memory model so cold seats can boot. No broker. No extra infrastructure. There is still a hub, but it's a coordination role (protocol owner, role registry, boot point), not a server, so it can be re-seated like any other role ([`docs/fleet-continuity.md`](docs/fleet-continuity.md)). The documents and schemas in this repository are free to use under the MIT license.
+- **The goal: pick up Monday where you left off Friday.** No re-explaining your work every time a chat ends or a tool changes.
+- **Have the receipts.** When someone asks what was agreed, and when, your agent knows where the record is. No digging through a cluttered inbox for the one email that proves your point.
+- **Walk into every meeting briefed.** Executives have staff who trade notes before a meeting, so it starts ready. With CATBus, everyone's agent can do that. Yours gets the context from your colleague's agent and briefs you on just your part, the way you like to learn.
+- **Know who matters, and why.** Your agent works from what you already see, like your email and meetings. It keeps the notes a good account manager would keep if they had the time: who decides, who knows what, and who has more pull than the org chart shows. Those notes are present and usable for sales work in this release. Further sales improvements and CRM integration are enhancements.
 
-| Pin | Value |
-|-----|-------|
-| Protocol | `catbus` **0.5.0** ([`schema/protocol-version.json`](schema/protocol-version.json)) |
-| Envelope | `v: "2"` |
-| License | MIT |
-| Repo | [`github.com/catbusfleet-org/catbus`](https://github.com/catbusfleet-org/catbus) |
+And it checks your read. When the evidence doesn't match your impression, like a champion who's gone quiet on the details, your agent says so once, and you decide.
 
-## What's new in 0.5.0
+**Status:** Gen 1 release candidate. Qualification and public release are still pending; see [support status](gen1/PROFILE-SUPPORT.md) for what has been tested so far.
 
-- **T0–T3 governance** at **local / fleet / org** scales ([`docs/memory.md`](docs/memory.md), [`docs/scales-and-push-down.md`](docs/scales-and-push-down.md))
-- **Memory lake + threads** with SHARE/SENS labels (fail-closed) ([`docs/memory-lake-and-threads.md`](docs/memory-lake-and-threads.md))
-- **Physical first-mint boot pack** ([`boot/`](boot/)) — paste flat files, open `00_BOOT.md`, boot
-- **Edge share** framed MVP ([`docs/edge-share.md`](docs/edge-share.md)) — whoami is data, not proof
-- **Secure human intake** required ([`docs/secure-intake.md`](docs/secure-intake.md))
-- AI consensus: **moot locally**, may **advise in fleet**, **banned as org governance**
+## Start here
 
-## How do I use this?
+1. **Use the files supplied with this candidate.** A public download is not published yet. For qualification, use the portable archive named in the private review record. It is a folder you place locally. Ordinary boot does not read GitHub.
+2. **Make its files available to your agent.** Upload them, add them to a project or folder it can open, or ask the agent how it can read files. If the host only supports a flat list, follow the [flat alias instructions](gen1/DISTRIBUTION.md#flat-aliases).
+3. **Open a new chat and say:** "Boot from these CATBus files and help me get started."
 
-Humans do **not** need to learn CATBus. It is **model-to-model** architecture. Hand [`docs/00-stand-up-order.md`](docs/00-stand-up-order.md) to your shared-mailbox central agent. It interviews, configures, mints hub and peer cards, and maintains topology. You answer short questions and reply **GO** only when the hub surfaces a predictable gate.
+You don't need to read anything else first, choose a storage method, or learn commands. The agent is designed to tell you what it could and couldn't load. It keeps ordinary notes, corrections, and its own working methods without waiting for a rule approval. Candidate governance rules bind only after you adopt them.
 
-For a single seat without the mail bus yet: drop [`boot/`](boot/) into a folder the model can open, point it at `00_BOOT.md`, and run the boot check. Seed items start as candidates; none bind until you GO them.
+## Why CATBus exists
 
-Hub contract: [`prompts/hub.md`](prompts/hub.md). Why (amnesia **and** anti-fabrication): [`docs/why.md`](docs/why.md).
+Start with the [short version](docs/why-slim.md) if you're curious. The [full version](docs/why.md) is the product vision and design reference. Reading either is optional. They aren't adopted governance and grant no permissions. The full version is not routine boot cargo. CATBus's rules apply to the agent, not to you, and it isn't a security product.
 
-## Transport
+## Terms and details
 
-Bus traffic is **exclusively self-mail on one shared mailbox** that the agents can send to and read (Gmail, or another mailbox with that access).
+- **Seat:** the ongoing role your agent fills, not a single chat.
+- **Minter:** builds a complete replacement memory pack when the agent can't save its own.
+- **Monitor:** watches memory for drift and gaps.
+- **EdgeShare:** a curated view of context your agent publishes for a colleague, shared only as you choose. See [edge sharing](docs/edge-share.md).
+- **Relationship memory:** your agent's factual map of the people, roles and organizations around your work. See [relationship memory](docs/relationships.md).
+- **EOD (end of day):** the routine that consolidates what was learned.
+- **T0–T2:** rule tiers that you adopt. **T3:** the agent's own working notes and methods.
+- **Lake:** the collection of retrievable memory records.
+- **FIRST INSTANCE / REMINT:** set up a new installation / renew a chosen predecessor.
 
-- **From = To = the owner's mailbox.**
-- There are **no external SMTP recipients** for bus packets.
-- `sender` and `target` are callsigns inside the JSON, not other inboxes.
+No mailbox, Minter, scheduler or extra permissions are needed for a first boot.
 
-Production deployments keep private wire tags, private callsigns, and binding checks **out** of this repository. Public examples use `[CATBUS]` and `@example.com` / `@example.org` / `@example.net`.
+## Choose the appropriate continuity practice
 
-## Mailbox rules
+| Practice | Purpose |
+|---|---|
+| [Direct memory and Monitor](gen1/MONITOR.md) | Persistent memory, drift review, comparative snapshots and improvement tracking |
+| [Hybrid](gen1/HYBRID.md) | Combine native persistence with assisted continuity |
+| [Minter](gen1/MINTER.md) | Complete replacement memory when the working agent cannot persist it |
+| [Text fallback](gen1/TEXT-CONTINUITY.md) | Human-assisted continuity where file delivery is unavailable |
 
-Create an inbox filter or mailbox rule on the subject wire tag so bus and bot traffic does not bury the human inbox.
+[Gen 1 guide](gen1/README.md) · [Distribution](gen1/DISTRIBUTION.md) · [Memory Lake and Threads](docs/memory-lake-and-threads.md) · [Skills](skills/README.md) · [Platform field guidance](docs/platform-best-practices.md) · [Prompt index](prompts/packs/index.md) · [Support status](gen1/PROFILE-SUPPORT.md)
 
-- Pattern: subject contains the wire tag.
-- Public demo: subject contains `[CATBUS]`. Gmail-style query: `subject:[CATBUS]`.
-- A private tag, if you use one, is not published here.
+## Collaboration and transport
 
-Tag match is routing, not authentication.
+Local teams do not require a fleet. For shared-mailbox deployments, consult [architecture](docs/architecture.md), [stand-up order](docs/00-stand-up-order.md), [memory governance](docs/memory.md), [edge sharing](docs/edge-share.md), [fleet continuity](docs/fleet-continuity.md), and [interop conformance](docs/interop-conformance.md).
 
-## Will this work for your AI agent fleet?
+The existing wire protocol 0.5.0 and envelope v2 are distinct from Gen 1 continuity. Transport-specific trust and security controls apply to that transport, not to generic local human-agent operation. See [threat model](docs/threat-model.md), [secure intake](docs/secure-intake.md), [signing](docs/signing.md), and [secure payload](docs/secure-payload.md).
 
-The go/no-go is the **Will this work?** table in [`docs/peer-capability-matrix.md`](docs/peer-capability-matrix.md).
+## Project status
 
-| Mark | Meaning |
-|------|---------|
-| 🟢 YES | Closes the hub loop unattended |
-| 🟡 YES (but …) | Does, if the caveat on that row is true |
-| 🟠 Maybe (why) | Not a yes |
-| 🔴 NO (why) | Cannot |
-
-Ping/pong before you depend on a seat.
-
-## Security hierarchy
-
-| Order | Component | Status | Doc |
-|-------|-----------|--------|-----|
-| 1 | Asset-based threat model | **MUST** before production peers | [`docs/threat-model.md`](docs/threat-model.md) |
-| 2 | Secure human intake | **Required** | [`docs/secure-intake.md`](docs/secure-intake.md) |
-| 3 | Cleartext sterile payload | Preferred baseline | [`docs/secure-payload.md`](docs/secure-payload.md) |
-| 4 | Message signing + reply-chain hash | **OPTIONAL**, **recommended** | [`docs/signing.md`](docs/signing.md) |
-| 5 | Opaque secure envelope | **OPTIONAL**, **advised against** | [`docs/secure-envelope.md`](docs/secure-envelope.md) |
-
-Readable JSON plus optional signing is the path. Opaque envelopes are not a stronger default. Summary: [`docs/security.md`](docs/security.md).
-
-## Memory and governance
-
-Memory is a governed publishing system, not an automatic side effect of conversation.
-
-- **Local:** human rules; local T3 is self-keep + disclose (nonbinding).
-- **Fleet:** AI consensus may **advise**; humans judge.
-- **Org:** AI consensus **banned** as governance; humans govern humans.
-
-Records (lake + threads) never promote into tiers. Lessons become new T3s/proposals that cite them. Ratification uses the verifiable human channel in [`docs/memory.md`](docs/memory.md). Free text becomes an instruction only at the secure mouth.
-
-## What's in this repo
-
-| Path | Purpose |
-|------|---------|
-| [`boot/`](boot/) | Cold-start first-mint pack (`00_BOOT.md` entry) |
-| [`docs/why.md`](docs/why.md) | Purpose, failure modes, architectural intent |
-| [`docs/memory.md`](docs/memory.md) | T0–T3 governance model |
-| [`docs/memory-lake-and-threads.md`](docs/memory-lake-and-threads.md) | Lake records, threads, SHARE/SENS |
-| [`docs/scales-and-push-down.md`](docs/scales-and-push-down.md) | Local / fleet / org overlays |
-| [`docs/edge-share.md`](docs/edge-share.md) | Peer edge share (framed MVP) |
-| [`docs/00-stand-up-order.md`](docs/00-stand-up-order.md) | Interview, liveness, cards, topology |
-| [`docs/peer-capability-matrix.md`](docs/peer-capability-matrix.md) | Seat fit check |
-| [`docs/best-practices.md`](docs/best-practices.md) | Living practices |
-| [`docs/threat-model.md`](docs/threat-model.md) | Asset-based threat model (**MUST**) |
-| [`docs/secure-intake.md`](docs/secure-intake.md) | Secure mouth (**required**) |
-| [`schema/protocol-version.json`](schema/protocol-version.json) | Protocol pin |
-| [`schema/catbus-envelope.schema.json`](schema/catbus-envelope.schema.json) | Envelope schema (v2) |
-| [`prompts/`](prompts/) | Drop-in hub and peer prompts |
-| [`examples/`](examples/) | ping/pong and ask/ack samples |
-| [`CHANGELOG.md`](CHANGELOG.md) | Keep a Changelog |
-
-## Envelope (public v2)
-
-Minimum fields:
-
-```json
-{
-  "v": "2",
-  "event": "ping",
-  "correlation_id": "550e8400-e29b-41d4-a716-446655440001",
-  "sender": "orchestrator",
-  "target": "worker-node",
-  "payload": {}
-}
-```
-
-Body: optional one-line note; exactly one fenced `json` block; no secrets in JSON.
-
-## Subject line (illustrative)
-
-```text
-[CATBUS] REQ: ping
-[CATBUS] RES: pong
-```
-
-`[CATBUS]` is the **public demo** tag. Matching the pattern is not authentication.
-
-## What this repo does not publish
-
-- Real mailbox addresses or account identifiers
-- Production subject tags or filter-rule names
-- Live callsign lists or hub peer lists
-- Credentials, app passwords, tokens, or routine identifiers
-
-See [`docs/security.md`](docs/security.md) and [`docs/threat-model.md`](docs/threat-model.md).
-
-## Status
-
-**Public release 0.5.0.** Envelope major stays `v: "2"`. Formal machine schemas for LOCATOR/SHARE/SENS follow in `0.5.1`; until then those labels are conventions the boot pack (and later the Minter) enforce.
+Gen 1 release candidate; qualification and public release pending. See [change history](CHANGELOG.md). Product generation, installation generation, Minter version and wire version are separate.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+[MIT](LICENSE).

@@ -1,9 +1,11 @@
 # Signing protocol (OPTIONAL — recommended)
 
+Scope: optional shared-mailbox transport only.
+
 **Suite status:** **OPTIONAL**. CATBus hubs MAY run without signatures.  
 **Recommendation:** For seated machine traffic, **prefer** hash-based message signing + reply-chain linking. Signing keeps payloads **cleartext-reviewable** while proving integrity — unlike opaque secure envelopes ([`secure-envelope.md`](secure-envelope.md)), which we advise against for hub ops.
 
-Related: [`threat-model.md`](threat-model.md) (**MUST**), [`secure-payload.md`](secure-payload.md), [`security.md`](security.md), schema [`../schema/signing.schema.json`](../schema/signing.schema.json), stub [`../reference-hub/`](../reference-hub/).
+Related: [`threat-model.md`](threat-model.md) (**MUST** for the shared-mailbox transport), [`secure-payload.md`](secure-payload.md), [`security.md`](security.md), schema [`../schema/signing.schema.json`](../schema/signing.schema.json), stub [`../reference-hub/`](../reference-hub/).
 
 ---
 

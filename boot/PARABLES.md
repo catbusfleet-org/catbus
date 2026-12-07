@@ -1,6 +1,6 @@
 # PARABLES.md — EXAMPLE teaching compressions (hop-2, not always-on boot)
 
-PACK_ID: catbus-local-mvp-0.5.0  
+PACK_ID: catbus-gen1-documentation-seed  
 AUTHORITY: non-binding commentary  
 STATUS: samples for human review on first boot — none start promoted  
 NOTE: Parables frame; they never outrank adopted T0–T2 text. T0 may point here by CATPAR id. Legacy name Tao of Visa → Sterile Review. Not listed in the always-on boot chain.

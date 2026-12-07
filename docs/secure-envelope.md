@@ -1,14 +1,14 @@
 # Secure envelope protocol (OPTIONAL — advised against)
 
-**Naming clarification:**
+**Naming clarification (UAT):**
 
-| Term | Meaning in CATBus |
+| Term | Meaning in this SoR |
 |------|---------------------|
 | **Envelope** (CATBus v2) | The normal cleartext JSON object (`v`, `event`, `correlation_id`, …) — always human-skimmable. |
 | **Secure payload / sterile payload** | Rules for what may appear in cleartext `payload` — [`secure-payload.md`](secure-payload.md). |
 | **Secure envelope (opaque)** | An optional wrapper that encrypts or otherwise hides payload bytes from casual inbox review. **This document.** |
 
-CATBus uses `secure-payload` for cleartext sterility rules and **secure envelope** for the optional opaque wrapper, so the two are never confused.
+Use `secure-payload` for cleartext sterile-bus rules and **secure envelope** for the optional opaque construct.
 
 ---
 
@@ -20,7 +20,7 @@ CATBus uses `secure-payload` for cleartext sterility rules and **secure envelope
 | **Recommendation** | **Advise AGAINST** for normal hub ops |
 | **Why** | Opaque envelopes **knock down human reviewability** — a core CATBus property (phone-skimmable threads, HITL GO). Prefer **cleartext sterile payloads + optional signing** ([`secure-payload.md`](secure-payload.md), [`signing.md`](signing.md)). |
 
-Threat model (**MUST**): [`threat-model.md`](threat-model.md).
+Threat model (**MUST** for the shared-mailbox transport): [`threat-model.md`](threat-model.md).
 
 ---
 

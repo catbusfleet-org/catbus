@@ -16,4 +16,4 @@ Lake entries and threads never bind. Lessons become a new T3 or proposal that ci
 
 T1-0004 — AI consensus by scale ::
 Local: moot (human rules). Fleet: AI consensus may advise; human judges. Org: AI consensus banned as governance; humans govern humans. AI consensus never governs humans.
-[candidate | c:2026-10-24 u:2026-10-24 | rev:scale | SHARE:NONE | SENS:INTERNAL | src:0.5.0 scale decision High | app:UNCONFIRMED human reviews on first boot]
+[candidate | c:2026-10-24 u:2026-10-24 | rev:scale | SHARE:NONE | SENS:INTERNAL | src:UAT 0.5 scale decision High | app:UNCONFIRMED human reviews on first boot]

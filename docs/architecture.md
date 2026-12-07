@@ -1,6 +1,10 @@
 # CATBus architecture
 
-> **0.5.0** — messaging topology plus next-gen memory and edge-share pointers. MIT.
+> **Existing wire 0.5.0 / envelope v2.** Optional shared-mailbox transport. See the Gen 1 adopter guide for local operation.
+
+## Product architecture
+
+CATBus is human-agent teaming through temporal and lateral context mobility. Memory is the functional identity of the seat. Use the local [Gen 1 practices](../gen1/CONTINUITY.md) first; the wire architecture below is the existing shared-mailbox reference, not a prerequisite. Direct capture, hybrid working memory plus Minter, read-only Minter and human assistance share common methods and an independent authority plane.
 
 ## Idea
 
@@ -33,18 +37,18 @@ A separate cross-hub protocol may exist; this page is not its stand-up guide.
 ## Memory overlay (local MVP)
 
 ```text
-  00_BOOT.md  →  INDEX.md  →  hop-2 files (T1/T2/T3, lake, threads, parables, edge samples)
+  See Common Methods → BOOT and the selected pack's INDEX
        ↓
      T0.md (adopted items only bind; seeds start as candidates)
        ↓
     STATE.md (+ NOTICE when used)
 ```
 
-Load gate, degradation ladder, and placement rules live in the boot pack. Context is a liability: prefer compact/subagent unload over “ignore file A.”
+See [Common Methods](../gen1/METHODS.md) and [Distribution](../gen1/DISTRIBUTION.md). Context is a liability: prefer compact/subagent unload over “ignore file A.”
 
 ## Edge share
 
-Edge → management/peer reports and management → human reports are sketched in [`edge-share.md`](edge-share.md) with samples. **Unsettled** until battle-scarred. Reports are records, not governance.
+See [EdgeShare](edge-share.md) for the canonical context-publication practice; wire-specific reports below remain proposed.
 
 ## Security hierarchy
 
@@ -52,7 +56,7 @@ Edge → management/peer reports and management → human reports are sketched i
 2. Cleartext sterile payload — baseline ([`secure-payload.md`](secure-payload.md))
 3. Signing + reply-chain hash — optional, recommended ([`signing.md`](signing.md))
 4. Opaque secure envelope — optional, advised against ([`secure-envelope.md`](secure-envelope.md))
-5. Secure human intake — requirement ([`secure-intake.md`](secure-intake.md))
+5. Secure human intake — required for this transport ([`secure-intake.md`](secure-intake.md))
 
 ## Envelope placement
 
@@ -88,6 +92,6 @@ Edge → management/peer reports and management → human reports are sketched i
 
 ## Non-goals (this mint)
 
-- Shipping a minter/armory seat
+- This existing wire reference is not a Minter implementation; see [Gen 1 Minter](../gen1/MINTER.md) for the separate candidate
 - Settled org-promotion bureaucracy beyond human GO + fail-closed
 - Claiming edge-share is production-final

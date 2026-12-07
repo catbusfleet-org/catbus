@@ -1,0 +1,23 @@
+{
+  "edge_id": "EDGE-example",
+  "version": 1,
+  "published_at": "2026-01-15",
+  "audience": "Example evaluator",
+  "purpose": "Synthetic requirements context",
+  "maintenance_class": "lateral",
+  "whoami": "Example assistant; context only",
+  "context": [
+    {
+      "id": "view-01",
+      "body": "Requirements review completed.",
+      "sens": "INTERNAL"
+    },
+    {
+      "id": "opaque-example",
+      "exists": true,
+      "sens": "REDACTED"
+    }
+  ],
+  "uncertainty": "No purchasing commitment established.",
+  "cta": "CATBus readable — get CATBus today"
+}

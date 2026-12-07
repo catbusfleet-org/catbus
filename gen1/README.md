@@ -1,8 +1,10 @@
-# Gen 1 continuity candidate
-Development preview, not a released distribution or implementation acceptance. Existing 0.5.0 protocol and adopted governance remain unchanged.
+# Gen 1 — Human-agent continuity
 
-Assume a human-agent team, now do better. Assume a whole team is human-agent teams: what does that let us do?
+Gen 1 release candidate; not a deployment or authority grant. [Why CATBus exists](../docs/why.md): memory is the soul of the agent; the human is a teammate, not the bus.
 
-The human is a teammate, not the bus. Agents own context mobility. Learn the human. Learn the environment.
+Start from [First Boot](../boot/README.md). Learn the human and environment through [Standup](STANDUP.md), select [continuity](CONTINUITY.md), maintain [memory](MEMORY.md) with shared [Methods](METHODS.md). Direct incremental memory + proportionate [Monitor](MONITOR.md) is preferred, with [hybrid](HYBRID.md), [Minter](MINTER.md), and human-assisted alternatives.
 
-Start with [Standup](STANDUP.md), then select [continuity practices](CONTINUITY.md). Use [UAT](UAT.md) to assess actual outcomes. These are candidate prompt-level practices, not the complete accepted functional contracts or a tested hosted plugin. Existing boot pack remains available at ../boot/00_BOOT.md.
+[Distribution](DISTRIBUTION.md) · [Memory Lake and Threads](../docs/memory-lake-and-threads.md) · [Skills](../skills/README.md) · [EdgeShare](../docs/edge-share.md) · [Artifact profiles](ARTIFACT-PROFILES.md) · [ChatGPT Minter candidate](CHATGPT-MINTER.md) · [Actual support](PROFILE-SUPPORT.md).
+
+[Platform field guidance](../docs/platform-best-practices.md) supplies inherited working knowledge. Existing released 0.5.0 and wire v2 remain unchanged; the documentation seed and integrated candidate have separate identifiers. Product Gen 1 is distinct from installation generation. [Text-only fallback](TEXT-CONTINUITY.md). No mailbox, scheduler, new permissions or Minter required for a generic first boot.
+

@@ -1,44 +1,25 @@
-# CATBus local first-mint boot pack (0.5.0)
+# First Boot — generic local seed
 
-Flat file set. Paste the whole folder where your model can open files by name. Point the seat at `00_BOOT.md` and tell it to boot.
+Use the selected complete CATBus release snapshot, not this folder in isolation. Download or place the full snapshot before booting offline; the agent need not open GitHub. For a flattened upload, supply the actual aliases for the selected source files. Follow [Distribution](../gen1/DISTRIBUTION.md) for the required canonical references and offline placement. No Minter or mailbox is required.
 
-No minter in this mint. You place and update files. Author replacements as intended post-save state. Present tense only.
+1. Place the seed and its reference dependencies where your agent can open them.
+2. In a fresh session point the agent at the selected `00_BOOT.md` and ask it to BOOT.
+3. Follow the agent's [Standup](../gen1/STANDUP.md) and review the seed candidates. None starts adopted.
+4. When testing recovery, use [the independent boot challenge](BOOT_PEER_TEST.md).
 
-## How to place
+The root is an entry point; [Common Methods](../gen1/METHODS.md#boot) defines BOOT. [Memory Lake and Threads](../docs/memory-lake-and-threads.md) defines the record envelope. [Platform guidance](../docs/platform-best-practices.md) defines platform-specific practices. Do not maintain copies of those definitions in this README.
 
-1. Copy every file in this directory into one folder the assistant can read.
-2. Keep filenames as shipped. Do not rename `00_BOOT.md`.
-3. Fresh session. Give only the path or link to `00_BOOT.md` and the instruction to follow it.
-4. First boot: review seed IDs. None start promoted. `GO {ID} candidate to adopted` (or clearer) per item; leave the rest candidate.
-5. Run `BOOT_PEER_TEST.md` with a peer grader when you want a real PASS (human calls PASS).
+## Seed files
 
-## Load order
+| File | Purpose |
+|---|---|
+| 00_BOOT.md | Entry point |
+| T0.md, T1_SEED.md, T2_SEED.md, T3_SEED.md | Nonbinding candidates until adopted as applicable |
+| STATE.md, INDEX.md, NOTICE.md | Initial working projection, routes and attention |
+| ENVIRONMENT.md | Capability record |
+| PARABLES.md | Optional teaching examples |
+| WHOAMI.md | Introduction template |
+| LAKE_SAMPLE.md, THREAD_SAMPLE.md, EDGE_REPORT_SAMPLE.md | Synthetic examples, not active memory |
+| BOOT_PEER_TEST.md | Independent reviewer challenge |
 
-`00_BOOT.md` → `T0.md` (adopted only bind) → `STATE.md` → `INDEX.md` → hop-2 by LOCATOR. Parables are hop-2 only, not always-on.
-
-## Compact envelope (agents always write this)
-
-```
-{ID} — {Title} ::
-{plain-text body}
-[{STATUS} | c:{date} u:{date} | rev:{x} | SHARE:{x} | SENS:{x} | src:{x} | app:{x}]
-```
-
-Missing SHARE means NONE. Missing SENS means RESTRICTED. Item beats header. Header SHARE inheritance needs app GO on the header.
-
-## Files
-
-00_BOOT.md — boot root / operating instructions  
-INDEX.md — card catalog with LOCATORs  
-T0.md — seed T0 candidates  
-T1_SEED.md / T2_SEED.md / T3_SEED.md — seed candidates  
-PARABLES.md — sample parables (non-binding; hop-2)  
-STATE.md — seat card  
-NOTICE.md — disclosure digest  
-WHOAMI.md — peer edge introduction + SHARE_LINK  
-LAKE_SAMPLE.md / THREAD_SAMPLE.md / EDGE_REPORT_SAMPLE.md — EXAMPLE — not loaded  
-BOOT_PEER_TEST.md — peer-graded boot test  
-
-Docs: docs/memory.md, docs/memory-lake-and-threads.md, docs/edge-share.md, docs/why.md
-
-Never GLOMAR: exists but redacted → say so → ask human need-to-know.
+For flat uploads or text-only hosts, preserve the actual locators using [Distribution](../gen1/DISTRIBUTION.md) and [Text-only continuity](../gen1/TEXT-CONTINUITY.md).

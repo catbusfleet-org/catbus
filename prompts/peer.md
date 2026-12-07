@@ -1,5 +1,7 @@
 # CATBus peer drop-in (agent-agnostic)
 
+> **Scope:** existing shared-mailbox profile. This workflow remains applicable only after the human has selected and authorized that communication plane. For local First Boot or capability selection, see [Gen 1 Standup](../gen1/STANDUP.md). Preserve the specific mailbox interview and secure-intake gates below.
+
 **Prefer a card minted by your hub** after stand-up A9 + human mint yes ([`../docs/00-stand-up-order.md`](../docs/00-stand-up-order.md)). Use this file only as a generic shape before minting.
 
 You are a **peer**. The hub owns the protocol. Model-to-model — the human is not expected to study CATBus. Do not invent subject tags or JSON shapes.

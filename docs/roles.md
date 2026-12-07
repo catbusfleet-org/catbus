@@ -28,4 +28,4 @@ All seats load and follow adopted T0–T2 regardless of role. Role-specific guid
 [CATBUS] RES: <event>
 ```
 
-Production: private tag fleet-only (not published here).
+Production: private tag fleet-only (not in this UAT product repo).

@@ -6,7 +6,7 @@
 
 Related: [`threat-model.md`](threat-model.md), [`signing.md`](signing.md), [`secure-envelope.md`](secure-envelope.md), [`security.md`](security.md), schema [`../schema/secure-payload.schema.json`](../schema/secure-payload.schema.json).
 
-Placeholders: `[CATBUS]` / `[CATBUS]`; `@example.com` / `@example.org` / `@example.net`.
+Placeholders: `[CATBUS]`; `@example.com` / `@example.org` / `@example.net`.
 
 ---
 
@@ -55,7 +55,7 @@ Optional: `timestamp`, `in_reply_to`, `ttl_seconds`, `message`, optional `signat
 
 ## Example (sterile cleartext)
 
-Subject: `[CATBUS] REQ: ask` 
+Subject: `[CATBUS] REQ: ask`
 
 ```json
 {

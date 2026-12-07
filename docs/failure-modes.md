@@ -1,6 +1,6 @@
-# Failure modes / runbook
+# Failure modes / runbook (UAT)
 
-Operational playbook for hub/peer failures. Keep live contacts and mailbox IDs fleet-private (your private fleet-ops repository) — not in this public repository.
+Operational playbook for hub/peer failures. Keep live contacts and mailbox IDs fleet-private — never include them in public examples.
 
 Related: [`threat-model.md`](threat-model.md), [`signing.md`](signing.md), [`interop-conformance.md`](interop-conformance.md), [`faq-anti-patterns.md`](faq-anti-patterns.md).
 
@@ -95,7 +95,7 @@ Related: [`threat-model.md`](threat-model.md), [`signing.md`](signing.md), [`int
 3. **Classify sev**; page human for S1/S2.
 4. **Quarantine** sender or tag as needed (ops).
 5. **Rotate** only off-bus secrets that actually leaked.
-6. **Record** sanitized incident note in private ops — never paste secrets into git.
+6. **Record** sanitized incident note in private ops — never paste secrets into UAT git.
 
 ## Recovery validation
 
@@ -104,3 +104,7 @@ Related: [`threat-model.md`](threat-model.md), [`signing.md`](signing.md), [`int
 - [ ] If signing on: chain verify on last N messages
 - [ ] GO gate restated in-thread by human
 - [ ] Interop level still accurate ([`interop-conformance.md`](interop-conformance.md))
+
+## Gen 1 continuity failures (candidate)
+
+When a required working-context artifact is absent, load available material, disclose the affected gap and continue unaffected authorized work. Hold unsupported integrity, authority and disclosure claims. A missing prior archive is not a verified successor; stale/mixed retrieval does not prove a construction fault. Monitor reports missed declared windows and tamper without inventing observations or repairing automatically. For exact profile constraints see [Minter](../gen1/MINTER.md), [Monitor](../gen1/MONITOR.md).

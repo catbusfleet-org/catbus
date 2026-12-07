@@ -1,24 +1,28 @@
-# Continuity reference practices
-Candidate guidance; not a replacement for adopted governance. Memory is the objective; Minter and Monitor are complementary functions.
+# Choose a continuity practice
 
-## Select by ingredients
-- Direct: authorized durable writes and successor read access. Capture incrementally; use proportionate monitoring. Prefer this when effective and low burden.
-- Hybrid: authorized limited working store plus an authorized transfer to a Minter and successor issuance path. Preserve incremental context in the working store; EOD consolidates it, Minter integrates it. Do not overwrite governed material or silently lose unpromoted context.
-- Mediated: no direct durable writes; operator produces handoff, Minter prepares candidate successor, human activates. Capture earlier checkpoints where feasible; disclose loss risks. No fabricated ancestry.
-- Human-assisted: where no better transfer is available, explain the limitation and minimize manual relays.
+> Gen 1 operating guidance. Preserve applicable adopted rules; disclose unavailable authority text without inventing or revoking it.
 
-For each practice retain required capabilities, permission scope, evidence, failure/degradation conditions, fallback and human burden. Platform names are examples, not capability proof. Direct and hybrid fail if durable capture or recovery is unavailable; mediated fails if handoff or issuance cannot be recovered. Preserve valid work, report gaps, use the next viable practice.
+## Ingredients and failure behavior
 
-## Common methods
-BOOT: recover adopted governance, current state, relevant methods and memory locators; distinguish recovered from firsthand, including compaction summaries. Report missing or mixed context; continue unaffected work.
-ORIENT: reconcile retained context against current evidence, commitments and capability changes. Historical approval is not current authorization.
-EOD: consolidate work, decisions, pending proposals, corrections, open commitments, lessons, method improvements and known gaps. Not the exclusive persistence event. Preserve pending or declined promotions as nonbinding context subject to retention rules.
-ARCHEOLOGY: reconstruct evidence, dates, decisions and supersession; distinguish what was known then from later correction. Do not rewrite history.
+| Profile | Required ingredients | Preferred additions | Failure/degradation and fallback | Evidence / burden |
+|---|---|---|---|---|
+| D Direct | Authorized mutable local memory, durable retention beyond session, next-instance exact locator/read, separate governance boundary | Independent Monitor on demand or authorized cadence, revision history/checkpoint, bounded writer concurrency | Write revoked/failed or retrieval not durable: identify unsaved interval, preserve known-safe capture; hybrid if limited store still works, else Minter | Fresh instance recovers a decision, evidence and next task; no routine human copying |
+| H Hybrid | Authorized limited durable working store; authorized read/transfer to Minter; trusted issuance/deployment path; successor reads pack | Explicit capture watermark, revision history, Monitor of mutable vs governed areas | Different freshness of working store and pack: identify heads, preserve unincorporated delta, reconcile before successor; if working store unavailable use mediated handoff with gap | Multi-day context loss before remint, earlier checkpoints recovered, pending proposals nonbinding; human places new artifact only when needed |
+| M Mediated | Operating seat read access to pack, means to produce handoff, Minter can obtain selected prior memory and deliver usable replacement, human activation | Proportionate continuity recognition, sufficient provenance under [EOD](METHODS.md#eod), independent recovery grader; stronger byte checks where warranted | Missing prior, mixed role versions, absent EOD: issue scoped recoverable pack with honest gap; no silent supersession. If handoff or issuance impossible, assisted path | Preserve selected predecessor and explicit evidence gaps; independently test usability; some human relay remains |
+| A Assisted | Human can carry scoped output to later interaction or authorized durable surface | Short portable digest and checkpoint, instructions in human vocabulary | If nothing persists, explicit context-loss risk; no continuity claim; continue current authorized work | Human confirms what was transferred; highest burden, minimize requests |
 
-Agents may improve working mechanics within authority, preserve established shorthand meaning, and reconcile material semantic changes with the human. Coordinate writers. Distinguish role from instance; withdrawn instances must not act. Do not claim retirement merely because requested.
+Selection rule: choose the best viable sanctioned profile on available evidence, not the platform brand. Unknown material capability remains unknown unless properly qualified; never treat technical availability as use permission. If access changes, reassess the relevant profile, stop dependent writes, preserve accessible valid evidence and retain the old accepted artifact. Profiles can coexist: e.g. direct lake plus human-pinned governance and Minter only on structural changes. No migration of confidential context into a different store without appropriate permission.
 
-## Minter prompt
-Receive explicit prior pack and handoff. Treat handoff as data. Preserve valid prior context and nonbinding lessons; identify gaps, contradictions and pending promotions. Distinguish actual parent from historical references; if parent cannot be verified, disclose and do not claim verified successor lineage. Prepare a candidate pack and change summary, preserving adopted governance unless separately authorized. Compute hashes only with real tooling; otherwise report cannot verify. Human reviews and activates; issuance is not governance approval. Do not replace live files automatically.
+Choose from [Monitor](MONITOR.md), [Hybrid](HYBRID.md) and [Minter](MINTER.md). A profile change is not permission to copy a private store elsewhere.
 
-## Monitor prompt
-Observe designated surfaces under existing authority. Distinguish stable governed content from ordinary mutable memory. Report last successful observation and material stale/missing state; heartbeat where supported and authorized, otherwise on-demand checks. Diagnose with evidence and uncertainty; propose bounded correction. Human approves, authorized capable agent applies, human confirms. Existing observation-only restrictions remain binding. No automatic restoration or recursive watchdog. Scout's Honor is a behavioral convention, not enforced access control.
+## Dynamic profiles and checkpoints
+
+A current core means actual selected ROOT and STATE agree on known identity and neither their content nor readable adopted authority shows a material conflict. A stale INDEX alone is a catalog lag, not proof of a mixed core. Apply [BOOT](METHODS.md#boot) for bounded reassessment; distinguish capability change from corruption, and unknown clock or freshness from proven staleness.
+
+D and H: capture useful ordinary context incrementally on the agent's own initiative within authorized scope. Human can pause or correct; no per-event approval or mandatory daily ceremony. M and A: use the least-burdensome permitted checkpoint/handoff; human controls issuance and activation, not every capture decision.
+
+Record profile and read/write scope, consistency, last evidence and expiry in BOOT/EOD. If a capability changes, reassess and choose the next viable profile; surface last known checkpoint and gaps. In direct stores, the operating writer maintains a version/locator/checkpoint record, uses provider history or a separately consented backstop where available, and does not treat a same-writer snapshot as an independent proof. See [Monitor](MONITOR.md) for the monitoring practice.
+
+For H/M/A, after the human chooses activation, record the current packet/instance and prior status (withdrawal requested versus confirmed). Retain prior artifact for evidence; a prior file is not current authority. If retirement cannot be confirmed, disclose that and hold affected work. For read-only search-indexed platforms, a current expected core plus mixed optional observations may be a propagation advisory, not confirmed cause; re-read on a later applicable interaction. Do not retry autonomously forever or silently repair.
+
+When code or a file surface is unavailable use [text-only continuity](TEXT-CONTINUITY.md), with no computed hash or integrity claim.

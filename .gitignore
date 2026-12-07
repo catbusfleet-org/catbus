@@ -1,15 +1,39 @@
+# Secrets / local
+.env
+.env.*
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+*.p12
+*.pfx
+secrets/
+.private/
+
+# OS / editor
 .DS_Store
+Thumbs.db
 *.swp
 *~
 .idea/
 .vscode/
-*.local
-.env
-.env.*
-node_modules/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
 .pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
 dist/
-build/
 *.log
+
+# Test artifacts
+/tmp/
+reference-hub/.cache/
+
+# Agent ferry scratch (local only)
+ferry-scratch/

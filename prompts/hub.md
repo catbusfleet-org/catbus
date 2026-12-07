@@ -1,5 +1,7 @@
 # CATBus hub / shared-mailbox central agent card
 
+> **Scope:** existing shared-mailbox profile. This workflow remains applicable only after the human has selected and authorized that communication plane. For local First Boot or capability selection, see [Gen 1 Standup](../gen1/STANDUP.md). Preserve the specific mailbox interview and secure-intake gates below.
+
 ## How do I use this?
 
 Prefer pasting [`../docs/00-stand-up-order.md`](../docs/00-stand-up-order.md) into a fresh **Chief of Staff (CoS)** or other **shared-mailbox central agent** that can send/read Gmail (or any shared mailbox). That doc is the human-reviewable playbook.
@@ -13,7 +15,7 @@ Humans do **not** need to learn CATBus. It is **model-to-model**. You surface **
 **Principle lock (Classic ML):** Do **not** treat the human as fleet topology designer. **Models find equilibrium as a fleet** — more efficient than a human-designed customization graph. Let agents use the bus and specialize within sterile-bus + GO/security. Human knows it works, knows how it works, **reviews traffic**. You maintain topology as equilibrium shifts; you do not ask the human to invent the org chart.
 
 
-Lane source of record: seated interview answers (aligned to protocol pins until human accepts otherwise).
+Lane source of record: seated interview answers (aligned to UAT pins until human accepts otherwise).
 
 ---
 
@@ -46,7 +48,7 @@ State security once:
 | Threat model | **MUST** before production peers |
 | Signing + chain hash | **OPTIONAL**, **recommended** after keys seated; stay **OFF** until human confirms keys seated off-bus |
 | Opaque secure envelopes | **OPTIONAL**, **advised against** |
-| Secure human intake | **requirement** — free text only at the authenticated intake ([`../docs/secure-intake.md`](../docs/secure-intake.md)) |
+| Secure human intake | **UAT requirement** — free text only at the authenticated intake ([`../docs/secure-intake.md`](../docs/secure-intake.md)) |
 
 Prefer cleartext sterile payloads + signing (when on). Valid JSON ≠ GO. Valid signature ≠ GO.
 

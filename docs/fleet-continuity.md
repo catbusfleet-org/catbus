@@ -14,11 +14,11 @@ CATBus takes a different position: **jobs and roles belong to the fleet, not to 
 
 That rests on five parts, plus one idea underneath all of them: what memory is.
 
-> **Scope.** Everything here runs on the normal CATBus transport: self-mail on one shared mailbox, inside one fleet. Handing context to *another person's* fleet needs a cross-hub protocol, which this repository does not specify. Treat cross-fleet handoff as direction, not as something this spec covers today.
+> **Scope.** This historical recovery sketch assumes the selected self-mail transport inside one fleet. It is not the generic local architecture. Handing context to *another person's* fleet needs a cross-hub protocol, which this repository does not specify. Treat cross-fleet handoff as direction, not as something this spec covers today.
 
 ## No hub in the infrastructure, a hub in coordination
 
-CATBus needs no broker, server or special infrastructure. The transport is ordinary and swappable: a mailbox today, and where an agent can't send mail, a shared folder or a human carrying the packet across still works. What doesn't change is the coordination. There is a hub: a protocol owner, a role registry, a boot point, and a record that wins disagreements. The hub is a **role** (`orchestrator` in [`roles.md`](roles.md)), not a machine, so it gets re-seated like any other role. If the hub itself is down, the human runs the recovery runbook.
+CATBus needs no broker, server or special infrastructure. The transport is ordinary and swappable: a mailbox today, and where an agent can't send mail, a shared folder or a human carrying the packet across still works. In this selected transport, coordination may use a hub: a protocol owner, a role registry, a boot point, and a record that wins disagreements. The hub is a **role** (`orchestrator` in [`roles.md`](roles.md)), not a machine, so it gets re-seated like any other role. If the hub itself is down, the human runs the recovery runbook.
 
 ## 1. Distributed agents
 
@@ -55,7 +55,7 @@ Recovery only works if any agent can read any other agent's output, and can tell
 - **Provenance on everything.** Each entry says who wrote it, when, and whether a human or a model wrote it. Model-written entries are labelled as such and never signed as a human.
 - **Hosts fill headers.** Models are unreliable at timestamps, sequence numbers, hashes and ids. Those fields, including a new `correlation_id`, are filled by tooling or a human, never invented by the model.
 - **Optional integrity.** Where tooling allows, hash or sign records so they can be verified ([`signing.md`](signing.md)).
-- **Real means confirmed.** A state is real when it's in the record store with provenance, or confirmed by the system it describes. A status an agent reports from memory is a claim, not a fact. When sources disagree, ratified canon wins over the record, and the record wins over the bus, until a human resolves it.
+- Use [ORIENT](../gen1/METHODS.md#orient) to reconcile current evidence and retained state. Authority and current facts are distinct.
 
 ## 4. Governance
 
@@ -72,7 +72,7 @@ Shared context is shared exposure. Whoever can edit a shared boot file steers ev
 
 ## 5. Load the right context for the right agent
 
-There is **one boot point** for the whole fleet: a single entry document in the record store. A human points any new or replacement agent at it. From there the agent learns:
+In this sketch the fleet uses a shared boot point: a single entry document in the record store. A human points any new or replacement agent at it. From there the agent learns:
 
 1. who it is and which role it holds (from the role registry),
 2. the canon every agent loads first,
@@ -82,22 +82,9 @@ There is **one boot point** for the whole fleet: a single entry document in the 
 
 The boot point is an index, not a dump. It points to the role's files rather than holding them. That keeps each agent's load small and keeps a role's context in one place no matter who holds it.
 
-## What memory is: canon first
+## Memory and handoff
 
-Memory is not everything that happened. At its heart is a short set of plain truths about what is and isn't: **canon**. Everything else is built on canon and ranks below it.
-
-| Rank | Layer | What it is |
-|---|---|---|
-| 1 | **Canon** | Ratified statements of fact and the root rules. Small, dated, sourced, and changed only through review. |
-| 2 | **Corollaries** | What follows directly from canon. Written down so agents don't re-derive it differently. |
-| 3 | **Guidelines** | How a role should usually act. They bend to fit a situation; canon doesn't. |
-| 4 | **Lessons learned** | What happened and what it taught. A lesson can *propose* a change to canon or a guideline, but only review promotes it. |
-
-**Memory happens in front of the user.** A human decides what enters canon, what counts as ground truth, and when something hardens into it. Memory you can read, edit and ratify beats memory that's done to you. A memory a model wrote by itself, and that you can't see, is a quiet source of drift: one wrong guess about you gets stored and reused as fact. In CATBus, anything a model proposes for canon, boot, rules or role files stays a proposal until a person ratifies it.
-
-That gate covers canon and its neighbours, not everyday traffic. State cards and bus packets are written by agents with provenance and checked against reality as described above. Requiring a human for every one would stall the fleet.
-
-**Governed context, not transcripts.** CATBus carries pointers to canon, state cards and decisions, not conversation logs. A handoff that carries a whole transcript just moves the reconstruction work to the receiver. If what moves between agents is getting bigger rather than sharper, something is wrong. Threads are kept as audit trail and fallback evidence (see open questions on retention), but they are not what a new owner loads.
+Use [Memory](../gen1/MEMORY.md), [Memory Lake and Threads](memory-lake-and-threads.md), and [Common Methods](../gen1/METHODS.md). The shared recovery sketch does not redefine these or require human approval for ordinary agent-curated memory.
 
 **The measure.** The best test of a handoff is how much the receiver still has to rebuild. Count it at the reconcile step, from the host's records rather than the model's own report: (a) the open items the receiver had to mark unconfirmed or rebuild, and (b) the clarifying asks it sent back to the sender or a human before its first correct action. Lower is better. It measures the quality of the packet and the record, not the receiving model.
 
@@ -176,3 +163,5 @@ Done well, a fleet of free and low-cost tiers, each doing what it does best and 
 - How long bus threads must be kept to support recovery.
 - Whether the handoff keys should join the `ask` allowlist, and which `data_class` values to standardize.
 - How a fleet should score "remaining budget" across vendors that report it differently.
+
+Gen 1 local continuity does not require a fleet, recovery daemon, or a functioning wake plane. Missed participant and full recovery automation remain unproven; see [support status](../gen1/PROFILE-SUPPORT.md).

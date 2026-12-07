@@ -49,3 +49,7 @@ flowchart TB
   Key[Signing key off-bus] -->|proves| Integrity[Message / chain integrity]
   Opaque[Opaque secure envelope] -.->|reduces| Review[Human reviewability]
 ```
+
+## Gen 1 continuity (conceptual)
+
+Human supplies purpose and authority. Operating seat captures ordinary working context in authorized durable memory. Monitor reads selected evidence and reports; Minter prepares a successor from authorized inputs when direct preservation is insufficient. Human activates replacement artifacts and separately approves authority changes. Fresh instance recovers working context; existing mailbox transport is optional.

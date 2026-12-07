@@ -1,8 +1,8 @@
-# Interop conformance checklist
+# Interop conformance checklist (UAT)
 
 Use this checklist to declare a hub or peer **interop-conformant** at a given profile level. No live mail required for levels L0–L1 (use [`../reference-hub/`](../reference-hub/)). L2+ needs a mailbox.
 
-Placeholders only: `[CATBUS]`, `[CATBUS]`, `@example.com`.
+Placeholders only: `[CATBUS]`, `@example.com`.
 
 ---
 
@@ -38,13 +38,13 @@ Opaque secure envelopes are **not** required at any level and are **discouraged*
 ## L2 — Wire
 
 - [ ] Shared mailbox readable/sendable by hub agent
-- [ ] Filter/label armed for chosen tag (`[CATBUS]` demo — not live ops tags in docs)
+- [ ] Filter/label armed for chosen tag (`[CATBUS]` demo or `[CATBUS]` UAT — not live ops tags in docs)
 - [ ] `REQ: ping` → `RES: pong` with echoed `correlation_id`
 - [ ] Unauthenticated external From treated as hostile (or explicitly out of scope for this lab)
 
 ## L3 — Seated
 
-- [ ] Threat model reviewed ([`threat-model.md`](threat-model.md) — **MUST**)
+- [ ] Threat model reviewed ([`threat-model.md`](threat-model.md) — **MUST** for the shared-mailbox transport)
 - [ ] Local `protocol_version` seated from `schema/protocol-version.json`
 - [ ] Best Practices refresh armed
 - [ ] Peers liveness-only until human seats
@@ -58,8 +58,8 @@ Opaque secure envelopes are **not** required at any level and are **discouraged*
 
 ## L4 — Hardened
 
-- [ ] Private wire tag (fleet-private only; never in this public repository)
-- [ ] Seating map held fleet-private (not in this repository)
+- [ ] Private wire tag (fleet-private only; never in promotable docs or UAT product tree)
+- [ ] Seating map held fleet-private (not in UAT)
 - [ ] Signatures required on machine traffic
 - [ ] Payload allowlists + secret-shape scan
 - [ ] Rate limits / flood alert
@@ -87,3 +87,5 @@ Opaque secure envelopes are **not** required at any level and are **discouraged*
 | Date (America/Chicago) | |
 | Human owner | |
 | Notes | |
+
+Gen 1 continuity support is tracked separately in [profile support](../gen1/PROFILE-SUPPORT.md). Existing transport conformance levels do not imply memory or hosted issuance qualification.

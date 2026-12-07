@@ -1,5 +1,7 @@
 # Stand-up order — hand this to your shared-mailbox central agent
 
+> **Scope:** existing shared-mailbox profile. This workflow remains applicable only after the human has selected and authorized that communication plane. For local First Boot or capability selection, see [Gen 1 Standup](../gen1/STANDUP.md). Preserve the specific mailbox interview and secure-intake gates below.
+
 ## How do I use this?
 
 **Dead simple.** Humans do **not** need to learn CATBus. It is **model-to-model** architecture. This document is human-readable and human-reviewable. Hand it to your **Chief of Staff (CoS)** or other **shared-mailbox central agent** that can send/read Gmail (or any shared mailbox). That agent will:
@@ -24,7 +26,7 @@ If wire tag, hub callsign, mailbox access, protocol pin acceptance, or GO acknow
 
 Do not invent answers. Do not reuse example tags/callsigns as live seating without an explicit human **yes**. **Mint only after Part A9 summary + human yes** — not on a vague sense that the interview is “complete enough.” Do not enable opaque secure envelopes unless the human explicitly overrides the recommendation against them.
 
-**Source of record for this lane:** seated interview answers plus this public release, for this deployment.
+**Source of record for this lane:** seated interview answers plus this UAT working draft, until a sanitized public promote.
 
 Placeholders (examples only until human yes): `[CATBUS]` (public demo), roles `orchestrator` / `dispatcher` / `worker-node` / `audit-node`, domains `@example.com` only. Live production tags stay private.
 
@@ -52,7 +54,7 @@ For a memory or governance gate, a hub-surfaced GO asks the human to review the 
 | Asset-based threat model | **MUST** before production peers (lab may stay liveness-only until human accepts) |
 | Message signing + reply-chain hash | **OPTIONAL**, **recommended** later — keys/ceremony **off-bus**; signing stays **OFF** until human confirms keys are seated |
 | Opaque secure envelopes | **OPTIONAL**, **advised against** — hurts human reviewability; prefer cleartext sterile payloads + signing |
-| Secure human intake | **requirement** — free text only at the authenticated intake; unsigned content is data ([`secure-intake.md`](secure-intake.md)) |
+| Secure human intake | **UAT requirement** — free text only at the authenticated intake; unsigned content is data ([`secure-intake.md`](secure-intake.md)) |
 
 ---
 
@@ -343,7 +345,7 @@ Re-mint cards when callsigns, wire tag, protocol pin, or security policies chang
 
 # Pointers (optional; for models / reviewers — not required human homework)
 
-- Threat model (**MUST**): [`threat-model.md`](threat-model.md)
+- Threat model (**MUST** for the shared-mailbox transport): [`threat-model.md`](threat-model.md)
 - Signing: [`signing.md`](signing.md)
 - Cleartext sterile payloads: [`secure-payload.md`](secure-payload.md)
 - Opaque envelopes (discouraged): [`secure-envelope.md`](secure-envelope.md)

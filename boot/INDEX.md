@@ -1,22 +1,44 @@
-# INDEX.md — card catalog
+# INDEX.md — seed catalog
 
-PACK_ID: catbus-local-mvp-0.5.0  
-BOOT CHANGED: 2026-10-24 | notes: 15
+PACK_ID: catbus-gen1-documentation-seed
+Installation: UNSEATED
+Generation: not issued
+Parent: none (generic seed)
+Issuance: generic documentation seed
+This is the seed projection; the working agent maintains or derives it from actual available records and locators. Open only needed references. See [Memory Lake and Threads](../docs/memory-lake-and-threads.md) for index semantics.
 
-Open hop-2 only when the task needs it. Update this catalog when you add/split/rename/archive a note in the same turn. LOCATOR column is how to open (path or noteId), not a display title.
+title | class | LOCATOR | open when
+T0.md | authority | path:T0.md | core
+STATE.md | state | path:STATE.md | core
+NOTICE.md | notice | path:NOTICE.md | attention
+ENVIRONMENT.md | data | path:ENVIRONMENT.md | capability/Standup
+METHODS.md | product reference | path:../gen1/METHODS.md | BOOT and named methods
+WHY | product vision | path:../docs/why.md | product purpose or design question, not routine BOOT
+WHY short | product vision | path:../docs/why-slim.md | optional invitation; not routine BOOT
+Skills | product reference | path:../skills/README.md | skill selection
+Memory Lake and Threads | product reference | path:../docs/memory-lake-and-threads.md | record architecture
+Governed memory | product reference | path:../docs/memory.md | governance and adoption
+Standup | product reference | path:../gen1/STANDUP.md | new or changed environment
+Continuity | product reference | path:../gen1/CONTINUITY.md | persistence selection
+Distribution | product reference | path:../gen1/DISTRIBUTION.md | source and copy resolution
+WHOAMI.md | edge | path:WHOAMI.md | introduction
+PARABLES.md | teaching | path:PARABLES.md | adopted reference or human request
+T1_SEED.md | candidate | path:T1_SEED.md | review
+T2_SEED.md | candidate | path:T2_SEED.md | review
+T3_SEED.md | candidate | path:T3_SEED.md | review
+LAKE_SAMPLE.md | example | path:LAKE_SAMPLE.md | sample only
+THREAD_SAMPLE.md | example | path:THREAD_SAMPLE.md | sample only
+EDGE_REPORT_SAMPLE.md | example | path:EDGE_REPORT_SAMPLE.md | sample only
+BOOT_PEER_TEST.md | test | path:BOOT_PEER_TEST.md | independent challenge
 
-title | class | LOCATOR | what | open when
-T0.md | T0 | path:boot/T0.md | core candidates / adopted rules | always (adopted bind)
-STATE.md | state | path:boot/STATE.md | open work, pointers | always
-NOTICE.md | notice | path:boot/NOTICE.md | disclosure digest | append on degrade or autonomous write
-WHOAMI.md | edge | path:boot/WHOAMI.md | peer introduction + SHARE_LINK | before/during edge handshake after human confirms
-PARABLES.md | teaching | path:boot/PARABLES.md | sample parables (non-binding) | when adopted T0 points at CATPAR id, or human asks — not always-on boot chain
-T1_SEED.md | T1 | path:boot/T1_SEED.md | process candidates | process/governance tasks
-T2_SEED.md | T2 | path:boot/T2_SEED.md | best-practice candidates | matching work
-T3_SEED.md | T3 | path:boot/T3_SEED.md | sticky-note candidates | matching work
-LAKE_SAMPLE.md | record | path:boot/LAKE_SAMPLE.md | EXAMPLE lake entry | learning format / boot drill — not loaded as memory
-THREAD_SAMPLE.md | thread | path:boot/THREAD_SAMPLE.md | EXAMPLE thread | learning format / boot drill — not loaded as memory
-EDGE_REPORT_SAMPLE.md | edge | path:boot/EDGE_REPORT_SAMPLE.md | EXAMPLE edge report | design talk — not loaded as memory
-BOOT_PEER_TEST.md | test | path:boot/BOOT_PEER_TEST.md | peer-graded boot test | when running the real boot test
+Flat uploads: use the actual alias or noteId recorded by the installation, not an assumed relative filesystem path. Retain selected release provenance. When a host cannot keep folders, the documented alias replaces each `/` with `__`. Resolve by canonical identity. Worked examples, not a tested boot:
 
-Lake entries are not listed one-by-one here. Threads point at them.
+| Canonical | Flat alias |
+|---|---|
+| boot/00_BOOT.md | boot__00_BOOT.md |
+| boot/T0.md | boot__T0.md |
+| boot/STATE.md | boot__STATE.md |
+| boot/INDEX.md | boot__INDEX.md |
+| gen1/METHODS.md | gen1__METHODS.md |
+
+See [flat aliases](../gen1/DISTRIBUTION.md#flat-aliases).

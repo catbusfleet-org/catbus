@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CATBus optional context memory representation",
+  "description": "Machine-readable projection of docs/memory-lake-and-threads.md and docs/edge-share.md. Shape validation is not proof of authorized disclosure or provenance.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/source_record"
+    },
+    {
+      "$ref": "#/$defs/edge"
+    },
+    {
+      "$ref": "#/$defs/stub"
+    }
+  ],
+  "$defs": {
+    "locator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Actual stable path, native ID or URL; access is not implied."
+    },
+    "share": {
+      "enum": [
+        "NONE",
+        "EDGE",
+        "FLEET",
+        "ORG"
+      ]
+    },
+    "sens": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "RESTRICTED",
+        "REDACTED"
+      ]
+    },
+    "source_record": {
+      "type": "object",
+      "required": [
+        "id",
+        "share",
+        "sens",
+        "src"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class": {
+          "enum": [
+            "beat",
+            "ent",
+            "rel",
+            "t3_rule",
+            "thread",
+            "edge_reg",
+            "state"
+          ]
+        },
+        "note_locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "share": {
+          "$ref": "#/$defs/share"
+        },
+        "sens": {
+          "$ref": "#/$defs/sens"
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chk": {
+          "enum": [
+            "ok",
+            "stale",
+            "unverified"
+          ]
+        },
+        "app": {
+          "type": "string"
+        },
+        "supersedes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "stub": {
+      "type": "object",
+      "required": [
+        "id",
+        "exists",
+        "sens"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque per-share identifier; not a private source ID."
+        },
+        "exists": {
+          "const": true
+        },
+        "sens": {
+          "$ref": "#/$defs/sens"
+        }
+      },
+      "additionalProperties": false
+    },
+    "excerpt": {
+      "type": "object",
+      "required": [
+        "id",
+        "body",
+        "sens"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body": {
+          "type": "string"
+        },
+        "sens": {
+          "$ref": "#/$defs/sens"
+        },
+        "title": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "observed_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "edge_id",
+        "version",
+        "published_at",
+        "audience",
+        "purpose",
+        "maintenance_class",
+        "whoami",
+        "context"
+      ],
+      "properties": {
+        "edge_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "published_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maintenance_class": {
+          "enum": [
+            "vertical",
+            "lateral"
+          ]
+        },
+        "whoami": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/stub"
+              },
+              {
+                "$ref": "#/$defs/excerpt"
+              }
+            ]
+          }
+        },
+        "uncertainty": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "cta": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

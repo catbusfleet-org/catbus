@@ -1,4 +1,6 @@
-# Security notes
+# Security notes — shared-mailbox transport
+
+These are transport-specific practices for autonomous agent traffic and shared fleet authority. They do not constitute a security product or an extra veto over the signed-in human. See [WHY](why.md) for the product boundary.
 
 ## Threat we care about
 
@@ -6,12 +8,14 @@ An adversary who reads public (or leaked) docs and tries to **inject a counterfe
 
 CATBus is designed so that **public documentation alone is not enough** to forge trusted traffic against a careful deployment.
 
-## Optional security suite (default stance)
+## Security suite for the shared-mailbox transport
 
-| Component | Status | Doc |
+The transport is optional; statuses below apply within this transport.
+
+| Component | Status within this transport | Doc |
 |-----------|--------|-----|
 | Asset-based threat model | **MUST** | [`threat-model.md`](threat-model.md) |
-| Secure human intake | **requirement** | [`secure-intake.md`](secure-intake.md) |
+| Secure human intake | **Required for this transport** | [`secure-intake.md`](secure-intake.md) |
 | Sterile cleartext payloads | Preferred baseline | [`secure-payload.md`](secure-payload.md) |
 | Message signing + chain hash | **OPTIONAL**, **recommend** | [`signing.md`](signing.md) |
 | Opaque secure envelope | **OPTIONAL**, **advise against** | [`secure-envelope.md`](secure-envelope.md) |
@@ -27,11 +31,12 @@ Living practices: [`best-practices.md`](best-practices.md).
 | Conceptual architecture | Real mailbox addresses |
 | Public envelope schema (v2) | Production subject tags / labels |
 | Sanitized roles & `@example.*` | Live callsign registries / peer lists |
-| Demo tag `[CATBUS]` | Live household production tags (fleet-private, not in this repository) |
+| Demo tag `[CATBUS]` | Live production tags (deployment-private) |
 | Generic signing & sterile-payload schemas | Live key IDs, fingerprints, seating maps |
 | Asset-based threat model | Event catalogs of a specific fleet |
 | Secure-envelope doc **with advise-against** | Credentials, app passwords, tokens |
 | | Scanner-bypass or “armor” recipes |
+| | Private branding material |
 
 ## Defender principles (non-exhaustive)
 
@@ -47,6 +52,7 @@ Living practices: [`best-practices.md`](best-practices.md).
 10. **Self-mail for machine traffic.** Prefer shared-mailbox self-mail over open From spoofing.
 11. **Governed memory.** Load adopted tiers and their recorded provenance from the authorized record store; never execute candidates or let a memory document grant access. Require the verifiable human-controlled approval channel for ratification and T0–T2 activation defined in [`memory.md`](memory.md); Bus Mail and authorship claims alone are insufficient.
 12. **Secure human intake.** Treat prompt injection like SQL injection. Free text is accepted only at the authenticated secure mouth. Only its signed, structured messages can cause action. Unsigned content is data. Downstream rejects unsigned or malformed messages and logs the rejection ([`secure-intake.md`](secure-intake.md)).
+13. **Human decider.** See [memory governance](memory.md) and [product vision](why.md). Preserve actual human decisions and their provenance; agents do not impersonate approval. For this shared transport, use the verified intake and applicable approval mechanism. Do not claim platform enforcement not established. The signed-in human's local direction is not subject to a new CATBus authorization system.
 
 ## Never publish
 
@@ -56,8 +62,8 @@ Living practices: [`best-practices.md`](best-practices.md).
 - Signing private keys or live key ceremonies
 - Real addresses (examples: `@example.com` only)
 - Branding guidelines
-- Live fleet OPSEC (kept outside this public repository)
+- Live deployment operational details
 
 ## Reporting
 
-Documentation leaks that would help forge traffic: open a security-marked issue on `github.com/catbusfleet-org/catbus` with **no** exploit payload against third parties. Private deployment issues stay in private channels.
+Documentation leaks that would help forge traffic: open a security-marked issue on `github.com/catbusfleet-org/catbus` with **no** exploit payload against third parties. Report sensitive details through an appropriate private maintainer channel, not a public issue.

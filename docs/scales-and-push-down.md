@@ -1,6 +1,6 @@
 # Scales and push-down
 
-> **0.5.0** — companion to [`memory.md`](memory.md).
+> **UAT 0.5.0** — companion to [`memory.md`](memory.md).
 
 CATBus memory runs at three scales. Use the scale that matches who can boss whom — not how many GPUs you own.
 

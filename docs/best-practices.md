@@ -1,12 +1,18 @@
-# CATBus Best Practices (living authority)
+# CATBus Best Practices (UAT living authority)
 
-**This file is the public Best Practices authority.** Living best practices for public CATBus 0.5.0.
+**This file is the UAT Best Practices working copy.** Compatible improvements promote to public `catbusfleet-org/catbus` after OPSEC sanitize (`release-promote.md`).
 
 Version pin: [`../schema/protocol-version.json`](../schema/protocol-version.json)
 
-Security companions: [`threat-model.md`](threat-model.md) (**MUST**) · [`secure-intake.md`](secure-intake.md) (requirement) · [`signing.md`](signing.md) (optional/recommend) · [`secure-payload.md`](secure-payload.md) · [`secure-envelope.md`](secure-envelope.md) (optional/advise against) · [`security.md`](security.md)
+Security companions: [`threat-model.md`](threat-model.md) (**MUST** for the shared-mailbox transport) · [`secure-intake.md`](secure-intake.md) (UAT requirement) · [`signing.md`](signing.md) (optional/recommend) · [`secure-payload.md`](secure-payload.md) · [`secure-envelope.md`](secure-envelope.md) (optional/advise against) · [`security.md`](security.md)
 
 ---
+
+## Gen 1 local continuity (nonbinding reference)
+
+Start with [Standup](../gen1/STANDUP.md) and [continuity practice selection](../gen1/CONTINUITY.md). The following transport advice is specific to the shared-mailbox reference. Select only documented, authorized and useful capabilities; a declined functional evaluation is a constraint. No mandatory transport or background scheduler for local continuity.
+
+For practical onboarding and platform-specific starting knowledge, see [platform best practices](platform-best-practices.md). These are nonbinding field observations and recommendations, not new wire requirements.
 
 ## 1. Transport
 
@@ -17,7 +23,7 @@ Security companions: [`threat-model.md`](threat-model.md) (**MUST**) · [`secure
 ## 2. Wire tags
 
 - Public/demo: `[CATBUS]`.
-- Live production: private fleet registry — never publish; not stored in this public repository.
+- Live production: private fleet registry — never publish; not stored in this UAT product repo.
 - Matching a subject tag is **not** authentication.
 - Convention: [`wire-tag-registry.md`](wire-tag-registry.md).
 
@@ -85,4 +91,4 @@ Detail: [`secure-intake.md`](secure-intake.md).
 
 ## 13. Evolving this document
 
-Bump `protocol-version.json` and `CHANGELOG.md` on behavior/recommendation changes. Threat-model rows that become standing practice land as bullets here.
+Draft here in UAT → OPSEC grep → promote sanitized copy to public. Bump `protocol-version.json` and `CHANGELOG.md` on behavior/recommendation changes. Threat-model rows that become standing practice land as bullets here.
