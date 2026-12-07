@@ -13,11 +13,11 @@ CATBus starts from a human and their agent as a team. The further question is wh
 
 And it checks your read. When the evidence doesn't match your impression, like a champion who's gone quiet on the details, your agent says so once, and you decide.
 
-**Status:** Gen 1 release candidate. Qualification and public release are still pending; see [support status](gen1/PROFILE-SUPPORT.md) for what has been tested so far.
+**Status:** Gen 1 is publicly available. Platform qualification is ongoing; see [support status](gen1/PROFILE-SUPPORT.md) for available evidence and limitations.
 
 ## Start here
 
-1. **Use the files supplied with this candidate.** A public download is not published yet. For qualification, use the portable archive named in the private review record. It is a folder you place locally. Ordinary boot does not read GitHub.
+1. **Download the [Gen 1 source ZIP](https://github.com/catbusfleet-org/catbus/archive/6de09d556d64ed38b1de89f19f281cdde568e85d.zip).** Extract it to a folder, keeping the file structure intact. Ordinary boot uses the placed files and does not read GitHub. This is GitHub's source archive of the public Gen 1 revision.
 2. **Make its files available to your agent.** Upload them, add them to a project or folder it can open, or ask the agent how it can read files. If the host only supports a flat list, follow the [flat alias instructions](gen1/DISTRIBUTION.md#flat-aliases).
 3. **Open a new chat and say:** "Boot from these CATBus files and help me get started."
 
@@ -60,7 +60,7 @@ The existing wire protocol 0.5.0 and envelope v2 are distinct from Gen 1 continu
 
 ## Project status
 
-Gen 1 release candidate; qualification and public release pending. See [change history](CHANGELOG.md). Product generation, installation generation, Minter version and wire version are separate.
+Gen 1 is publicly available; platform qualification remains ongoing. See [change history](CHANGELOG.md). Product generation, installation generation, Minter version and wire version are separate.
 
 ## License
 
