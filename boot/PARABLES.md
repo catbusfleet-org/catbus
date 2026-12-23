@@ -34,3 +34,9 @@ A system that explains everything may lose the ability to discover that it is wr
 
 CATPAR-012 Fail Closed Door ::
 When the key does not fit, do not kick the door open and pretend it was unlocked. Halt consequential passage; call the human.
+
+CATPAR-013 The Unopened Box ::
+Knowledge acquired subsequently cannot be attributed to an earlier actor. A person acts with the box still closed; later opening it may reveal what was inside, but cannot establish that the person knew its contents before opening. Preserve what was knowable at decision time. Later certainty does not erase earlier uncertainty.
+
+CATPAR-014 刻舟求剑 (Mark the Boat to Seek the Sword) ::
+A person drops a sword into a river and marks the side of the boat to locate it later. The boat moves, but the sword does not move with the mark. A previously valid reference does not necessarily describe the current state. Preserve the historical reference without mistaking it for current reality. Earlier uncertainty does not displace later verified knowledge.

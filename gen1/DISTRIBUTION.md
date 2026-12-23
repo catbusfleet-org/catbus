@@ -31,7 +31,13 @@ Replace each `/` in the canonical path with `__` and record that alias beside th
 
 ## Minter and hosted skill
 
-Use [mint](../skills/mint/SKILL.md) and [Minter](MINTER.md). A hosted distribution packages the skill and an exact reference tree, preserving source-relative structure below `references/`. Copy the needed canonical files from the same selected revision; keep optional messaging references available for explicit use rather than treating them as routine boot cargo. A self-contained reference set can include optional material without loading it by default; no independently edited PROFILE or hosted method. Include the source revision or release identifier in the distribution record and actual selected locators in successor INDEX. Local adaptations remain distinct. A publisher or host may require a particular package format, but CATBus does not require an executable, ZIP or cryptographic receipt.
+Use [mint](../skills/mint/SKILL.md) and [Minter](MINTER.md). A hosted distribution packages the skill and an exact reference tree, preserving source-relative structure below `references/`. Copy the needed canonical files from the same selected revision.
+
+The default hosted reference set is the Memory closure: `boot/`, `gen1/`, the root `README.md`, `CHANGELOG.md` and `LICENSE`, `skills/README.md`, `skills/mint/`, `prompts/packs/`, and the Memory documents those sources link for local operation (`docs/memory.md`, `docs/memory-best-practices.md`, `docs/memory-lake-and-threads.md`, `docs/relationships.md`, `docs/event-memory.md`, `docs/edge-share.md`, `docs/why.md`, `docs/why-slim.md`, `docs/platform-best-practices.md`, `docs/best-practices.md`, `docs/faq-anti-patterns.md`, `docs/failure-modes.md`), plus the context-memory schema and the lake, thread, edge-report and relationship examples those documents require.
+
+Transport material stays in the same repository and remains retrievable when a mint or the human needs shared-mailbox operation. Do not load it as routine Memory boot cargo. That material includes shared-mailbox stand-up, architecture, wire, signing, secure intake and payload, threat model, hub and peer prompts, envelope schemas, and `skills/communication/`.
+
+A self-contained reference set can include optional material without loading it by default. No independently edited PROFILE or hosted method. Include the source revision or release identifier in the distribution record and actual selected locators in successor INDEX. Local adaptations remain distinct. A publisher or host may require a particular package format, but CATBus does not require an executable, ZIP or cryptographic receipt.
 
 ## Maintenance and review
 

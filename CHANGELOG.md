@@ -1,6 +1,15 @@
 # Change history
 
-## Gen 1 — release candidate
+## Gen 1 — public documentation revision
+
+- Align the README, this change history, and the Gen 1 guide on public availability. Platform qualification remains ongoing. The source ZIP named by the README is the archive of that aligned revision.
+- Present Memory and Transport as two doors in one repository. Existing consumer paths stay.
+- Lead the prompt index with local First Boot. Shared-mailbox packs remain available as Transport.
+- Hosted Minter distributions load the Memory closure by default. Transport references stay retrievable when messaging is in use.
+- Ship Temporal Epistemic Integrity as nonbinding candidates: T0-0012, T1-0005, T1-0006, CATPAR-013 and CATPAR-014. None starts adopted.
+- Preserve wire protocol 0.5.0 and envelope v2.
+
+## Gen 1 — public release
 
 - Adopt local human-agent continuity and developmental memory as the product focus.
 - Provide generic First Boot, progressive Standup, common Methods and platform field guidance.
@@ -12,8 +21,8 @@
 - Preserve the existing 0.5.0 wire protocol and envelope v2 as a separate transport option.
 - State the product vision as a short invitation and a full design reference. The full statement is not routine boot cargo.
 - Acknowledge a known record when it is directly in question, and keep SHARE:NONE material out of routine exports.
-- Relationship vocabulary is present and usable for sales work in this candidate. CRM integration is an enhancement.
-- Qualification and public release pending. A public download is not published.
+- Relationship vocabulary is present and usable for sales work. CRM integration is an enhancement.
+- Gen 1 is publicly available. Platform qualification remains ongoing.
 
 ## Earlier releases
 
