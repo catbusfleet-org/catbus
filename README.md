@@ -17,7 +17,7 @@ And it checks your read. When the evidence doesn't match your impression, like a
 
 ## Start here
 
-1. **Download the source ZIP of this revision.** Use GitHub's archive of the revision whose README, change history and Gen 1 guide agree that Gen 1 is publicly available. Extract it to a folder, keeping the file structure intact. Ordinary boot uses the placed files and does not read GitHub.
+1. **Download the [Gen 1 source ZIP](https://github.com/catbusfleet-org/catbus/archive/d7506ff14ca8dd0d85008a8504b798ec2cd8af79.zip).** Extract it to a folder, keeping the file structure intact. Ordinary boot uses the placed files and does not read GitHub. This is GitHub's source archive of the public Gen 1 revision whose README, change history and Gen 1 guide agree that Gen 1 is publicly available.
 2. **Make its files available to your agent.** Upload them, add them to a project or folder it can open, or ask the agent how it can read files. If the host only supports a flat list, follow the [flat alias instructions](gen1/DISTRIBUTION.md#flat-aliases).
 3. **Open a new chat and say:** "Boot from these CATBus files and help me get started."
 
