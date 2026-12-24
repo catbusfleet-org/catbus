@@ -5,7 +5,8 @@
 - Align the README, this change history, and the Gen 1 guide on public availability. Platform qualification remains ongoing. The source ZIP named by the README is the archive of that aligned revision.
 - Present Memory and Transport as two doors in one repository. Existing consumer paths stay.
 - Lead the prompt index with local First Boot. Shared-mailbox packs remain available as Transport.
-- Hosted Minter distributions load the Memory closure by default. Transport references stay retrievable when messaging is in use.
+- Hosted Minter distributions load the Memory closure by default. The hosted package still carries the selected revision's Transport files so those references stay retrievable offline. `docs/best-practices.md` is Transport practice, not Memory-closure cargo.
+- Support status records the current five-file core size at this candidate.
 - Ship Temporal Epistemic Integrity as nonbinding candidates: T0-0012, T1-0005, T1-0006, CATPAR-013 and CATPAR-014. None starts adopted.
 - Preserve wire protocol 0.5.0 and envelope v2.
 
