@@ -31,7 +31,19 @@ Replace each `/` in the canonical path with `__` and record that alias beside th
 
 ## Minter and hosted skill
 
-Use [mint](../skills/mint/SKILL.md) and [Minter](MINTER.md). A hosted distribution packages the skill and an exact reference tree, preserving source-relative structure below `references/`. Copy the needed canonical files from the same selected revision; keep optional messaging references available for explicit use rather than treating them as routine boot cargo. A self-contained reference set can include optional material without loading it by default; no independently edited PROFILE or hosted method. Include the source revision or release identifier in the distribution record and actual selected locators in successor INDEX. Local adaptations remain distinct. A publisher or host may require a particular package format, but CATBus does not require an executable, ZIP or cryptographic receipt.
+Use [mint](../skills/mint/SKILL.md) and [Minter](MINTER.md). A hosted distribution packages the skill and an exact reference tree, preserving source-relative structure below `references/`. Copy the needed canonical files from the same selected revision.
+
+The default hosted reference domain is the Memory closure: `boot/`, `gen1/`, the root `README.md`, `CHANGELOG.md` and `LICENSE`, `skills/README.md`, `skills/mint/`, `skills/communication/`, `prompts/packs/`, and the Memory documents those sources link for local operation (`docs/memory.md`, `docs/memory-best-practices.md`, `docs/memory-lake-and-threads.md`, `docs/relationships.md`, `docs/event-memory.md`, `docs/edge-share.md`, `docs/scales-and-push-down.md`, `docs/why.md`, `docs/why-slim.md`, `docs/platform-best-practices.md`, `docs/faq-anti-patterns.md`, `docs/failure-modes.md`), plus the context-memory schema and the lake, thread, context-edge, edge-report and relationship examples those documents require. `docs/best-practices.md` is Transport practice. It is not part of the Memory closure.
+
+The Memory closure names what an agent may retrieve by default. It is not a startup payload. Keep three things separate:
+
+- **Distribution:** a hosted package carries the selected revision's complete reference tree, including Transport files, so relative links resolve when the host is offline.
+- **Boot:** load only the minimum context the selected installation needs, in the order `boot/` gives. Do not read every Memory closure document at startup.
+- **Retrieval:** read further Memory documents when the work calls for them. Read Transport material only when a mint or the human needs shared-mailbox operation. Do not load it as routine boot cargo.
+
+Transport material includes shared-mailbox stand-up, architecture, wire, signing, secure intake and payload, threat model, hub and peer prompts, envelope schemas, and `docs/best-practices.md`.
+
+A self-contained reference set can include optional material without loading it by default. No independently edited PROFILE or hosted method. Include the source revision or release identifier in the distribution record and actual selected locators in successor INDEX. Local adaptations remain distinct. A publisher or host may require a particular package format, but CATBus does not require an executable, ZIP or cryptographic receipt.
 
 ## Maintenance and review
 

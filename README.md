@@ -17,11 +17,19 @@ And it checks your read. When the evidence doesn't match your impression, like a
 
 ## Start here
 
-1. **Download the [Gen 1 source ZIP](https://github.com/catbusfleet-org/catbus/archive/6de09d556d64ed38b1de89f19f281cdde568e85d.zip).** Extract it to a folder, keeping the file structure intact. Ordinary boot uses the placed files and does not read GitHub. This is GitHub's source archive of the public Gen 1 revision.
+1. **Download the [Gen 1 source ZIP](https://github.com/catbusfleet-org/catbus/archive/58946c09e0bf1f2c55d2625a672d8f3e7b012bab.zip).** Extract it to a folder, keeping the file structure intact. Ordinary boot uses the placed files and does not read GitHub. This is GitHub's source archive of the public Gen 1 revision whose README, change history and Gen 1 guide agree that Gen 1 is publicly available.
 2. **Make its files available to your agent.** Upload them, add them to a project or folder it can open, or ask the agent how it can read files. If the host only supports a flat list, follow the [flat alias instructions](gen1/DISTRIBUTION.md#flat-aliases).
 3. **Open a new chat and say:** "Boot from these CATBus files and help me get started."
 
 You don't need to read anything else first, choose a storage method, or learn commands. The agent is designed to tell you what it could and couldn't load. It keeps ordinary notes, corrections, and its own working methods without waiting for a rule approval. Candidate governance rules bind only after you adopt them.
+
+## Two doors
+
+This repository is one methodology with two independently usable doors. Existing paths stay where they are. You do not need to learn the repository layout to use either door.
+
+**Memory** is the local door. [Start here](#start-here), then [First Boot](boot/README.md). A first boot does not need a mailbox, hub, scheduler, or wire protocol.
+
+**Transport** is the optional shared-mailbox door. Use it only when you have chosen that profile. Wire protocol 0.5.0 and envelope v2 stay unchanged. See [Collaboration and transport](#collaboration-and-transport).
 
 ## Why CATBus exists
 
